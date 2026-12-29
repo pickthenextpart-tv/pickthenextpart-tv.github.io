@@ -1,11 +1,20 @@
 {
   "instagram": "https://www.instagram.com/pickthenextpart/",
   "youtube": "https://www.youtube.com/@PickTheNextPart-TV",
-  "tiktok": "",
   "stories": [
     {
       "id": "room-for-rent",
       "title": "Room for Rent",
+      "hook": "Milo found his own bedroom for rent. He still lives in it.",
+      "blurb": "Milo just found his own bedroom for rent. He still lives in it. The ad was posted by his roommate, who is also his best friend.",
+      "poster": "media/room-for-rent-1.jpg",
+      "room": "media/room.png",
+      "wall": "#3a3580",
+      "cast": [
+        { "name": "Milo", "image": "media/milo.png", "about": "Lives here. Tomorrow, maybe not." },
+        { "name": "Jonah", "image": "media/jonah.png", "about": "Roommate and best friend. Makes great pancakes, posts terrible ads." },
+        { "name": "The woman in red", "image": "media/stranger.png", "about": "One suitcase, and a key nobody gave Milo." }
+      ],
       "episodes": [
         {
           "id": "1",
@@ -23,6 +32,9 @@
         },
         { "id": "2", "title": "Episode 2", "note": "The votes decide this one.", "video": "" }
       ]
-    }
+    },
+    { "id": "table-nine", "title": "Table Nine", "hook": "There is a note on the back of her wedding name card.", "poster": "media/table-nine.jpg", "episodes": [] },
+    { "id": "wrong-delivery", "title": "Wrong Delivery", "hook": "Theo opened a parcel. Inside was a photo of him opening it.", "poster": "media/wrong-delivery.jpg", "episodes": [] },
+    { "id": "last-voicemail", "title": "The Last Voicemail", "hook": "Her boss forgot to hang up.", "poster": "media/last-voicemail.jpg", "episodes": [] }
   ]
 }

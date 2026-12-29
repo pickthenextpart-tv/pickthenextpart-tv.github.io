@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <title>Pick the Next Part</title>
-<meta name="claude:search" content="A site for watching short vertical pixel-art drama episodes and choosing A or B at the cliffhanger. It opens on Room for Rent, Episode 1, in a night-time pixel bedroom, with an episode list and character portraits. Similar to an interactive story or choose-your-own-adventure series.">
+<meta name="claude:search" content="A site for watching short vertical pixel-art drama episodes and choosing A or B at the cliffhanger. It opens on a shelf of story posters in a night-time pixel bedroom. Each story has its own page with a player, episode list and character portraits. Similar to an interactive story or choose-your-own-adventure series.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Tiny pixel dramas where you pick what happens next. Watch Room for Rent, Episode 1.">
-<meta property="og:title" content="Room for Rent: Milo found his own bedroom for rent">
-<meta property="og:description" content="Watch Episode 1, then pick A or B.">
+<meta name="description" content="Tiny pixel dramas where you pick what happens next. Choose a story and start watching.">
+<meta property="og:title" content="Pick the Next Part: tiny pixel dramas you control">
+<meta property="og:description" content="Milo found his own bedroom for rent. Watch, then pick A or B.">
 <meta property="og:image" content="https://pickthenextpart-tv.github.io/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
@@ -56,19 +56,42 @@ header .btn{font-size:22px;min-height:44px;padding:6px 14px}
 .top{background-size:auto 640px;background-repeat:repeat-x}
 }
 </style>
-<div class="top">
+<div class="top home">
 <header class="in">
-<a class="logo px" href="./"><img src="icon.png" alt="">Pick the Next Part</a>
+<a class="logo px" href="#home"><img src="icon.png" alt="">Pick the Next Part</a>
 <a class="btn" data-ig href="https://www.instagram.com/pickthenextpart/">Follow</a>
 </header>
-<main class="in show">
+<style>
+#home{min-height:60vh}
+.top.home{background:url(media/wall.png) center top/auto 3200px repeat-x #4a43a6}
+.hello{padding-block:18px 26px}
+.hello h1{font-size:clamp(44px,7vw,68px);max-width:12em}
+.hello p{margin-top:10px;max-width:34em}
+.shelf{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:clamp(18px,2.6vw,30px)}
+#home .shelf{padding-block:0 56px}
+.card{display:block;text-decoration:none}
+.pic{position:relative;display:block;border:5px solid var(--ink);border-radius:18px;overflow:hidden;background:var(--ink)}
+.pic img{width:100%;aspect-ratio:9/13;object-fit:cover;object-position:50% 45%;image-rendering:auto}
+.flag{position:absolute;left:10px;top:10px;background:var(--red);color:#fff;font-size:22px;padding:5px 11px 6px;border-radius:7px;border:2px solid var(--ink)}
+.flag.soon{background:var(--paper);color:var(--ink)}
+.card h3{font-size:31px;margin-top:13px}
+.card p{margin-top:5px;line-height:1.4}
+a.card:hover .pic{border-color:var(--sun)}
+.soon .pic img{opacity:.62}
+@media(max-width:560px){.shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}.card h3{font-size:27px}.card p{font-size:15px}.pic{border-width:4px;border-radius:14px}.flag{font-size:19px;left:7px;top:7px;padding:4px 8px 5px}}
+</style>
+<main class="in" id="home">
+<section class="hello"><h1>Pick a story. Then pick what happens.</h1><p>Every episode is under a minute and stops at a choice. Vote A or B, and the winner becomes the next episode.</p></section>
+<ul class="shelf" id="shelf"></ul>
+</main>
+<main class="in show" id="show" hidden>
 <section class="pitch">
-<span class="tag px" id="eptag">Episode 1</span>
-<h1 id="title">Room for Rent</h1>
-<p>Milo just found his own bedroom for rent. He still lives in it. The ad was posted by his roommate, who is also his best friend.</p>
+<span class="tag px" id="eptag"></span>
+<h1 id="title"></h1>
+<p id="blurb"></p>
 </section>
 <div class="tv" id="tv">
-<video id="vid" playsinline preload="metadata" poster="media/room-for-rent-1.jpg" src="media/room-for-rent-1.mp4"></video>
+<video id="vid" playsinline preload="metadata"></video>
 <button class="zone" data-k="A" hidden aria-label="Pick A"></button>
 <button class="zone" data-k="B" hidden aria-label="Pick B"></button>
 <button class="big" id="big"><svg viewBox="0 0 12 12" fill="#181226" shape-rendering="crispEdges"><path d="M2 0h2v1h2v1h2v1h2v1h1v1h1v2h-1v1h-1v1H8v1H6v1H4v1H2z"/></svg>Play episode</button>
@@ -94,7 +117,7 @@ header .btn{font-size:22px;min-height:44px;padding:6px 14px}
 #skip{margin-top:16px;width:100%}
 </style>
 <section class="pick" aria-live="polite">
-<h2 id="q">What should Milo do?</h2>
+<h2 id="q"></h2>
 <p id="hint">The choice opens at the cliffhanger.</p>
 <button id="skip">Skip to the choice</button>
 <div class="opts" id="opts" hidden></div>
@@ -121,7 +144,7 @@ div.ep{border:3px dashed #a5977f;background:none}
 .ep[aria-current=true]{box-shadow:0 0 0 4px var(--sun)}
 @media(max-width:520px){.ep{grid-template-columns:64px minmax(0,1fr);gap:14px}.ep img,.ep .no{width:64px;height:84px}.ep>span:last-child{display:none}}
 </style>
-<section class="eps" id="episodes"><div class="in"><h2>Episodes</h2><ol class="list" id="list"></ol></div></section>
+<section class="eps" id="episodes" hidden><div class="in"><h2>Episodes</h2><ol class="list" id="list"></ol></div></section>
 
 <style>
 .cast{background:var(--wall);padding-block:clamp(36px,5vw,60px)}
@@ -133,12 +156,13 @@ footer{background:var(--ink);padding-block:30px}
 footer nav{display:flex;gap:22px}footer nav a{padding:10px 0;font-weight:700}
 footer .in{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between}
 </style>
-<section class="cast"><div class="in"><h2>Who's who</h2><ul>
-<li><img src="media/milo.png" alt="Milo, sweating, in a yellow hoodie"><h3>Milo</h3><p>Lives here. Tomorrow, maybe not.</p></li>
-<li><img src="media/jonah.png" alt="Jonah, smirking, with orange hair"><h3>Jonah</h3><p>Roommate and best friend. Makes great pancakes, posts terrible ads.</p></li>
-<li><img src="media/stranger.png" alt="A woman in a red coat holding up a gold key"><h3>The woman in red</h3><p>One suitcase, and a key nobody gave Milo.</p></li>
-</ul></div></section>
+<section class="cast" id="castbox" hidden><div class="in"><h2>Who's who</h2><ul id="cast"></ul></div></section>
+<style>
+.more{background:var(--night);padding-block:clamp(36px,5vw,60px)}
+.more h2{font-size:clamp(38px,5vw,50px);margin-bottom:20px}
+</style>
+<section class="more" id="more" hidden><div class="in"><h2>More stories</h2><ul class="shelf" id="shelf2"></ul></div></section>
 <footer><div class="in"><p>Stories and voices are made with AI tools.</p><nav aria-label="Follow us"><a data-ig href="https://www.instagram.com/pickthenextpart/">Instagram</a><a data-yt href="https://www.youtube.com/@PickTheNextPart-TV">YouTube</a></nav><button id="share">Copy link</button></div></footer>
-<script src="app.js"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

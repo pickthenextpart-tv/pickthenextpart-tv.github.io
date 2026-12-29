@@ -18,9 +18,8 @@
   const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
 
   const vid = $('vid'), zones = [...document.querySelectorAll('.zone')];
-  let ep = null, open = false;
-  const data = await (await fetch('stories.json')).json();
-  const story = data.stories[0];
+  let story = null, ep = null, open = false;
+  const data = await (await fetch('stories.json', { cache: 'no-cache' })).json();
   if (data.instagram) document.querySelectorAll('[data-ig]').forEach(a => a.href = data.instagram);
   document.querySelectorAll('[data-yt]').forEach(a => { if (data.youtube) a.href = data.youtube; else a.hidden = true; });
   const key = e => `pick:${story.id}:${e.id}`;
@@ -45,15 +44,16 @@
   const pick = k => {
     store.set(key(ep), k);
     const next = story.episodes.find(e => e.id === ep.choices[k].next && e.video);
-    if (next) { load(next); vid.play(); return; }
+    if (next) { go(next); vid.play(); return; }
     vid.pause(); showPick(k);
     if (matchMedia('(max-width:899px)').matches) $('res').scrollIntoView({ behavior: 'smooth', block: 'center' });
   };
 
   function load(e) {
-    const first = !ep; ep = e; open = false;
-    $('eptag').textContent = e.title; $('title').textContent = story.title;
-    if (!first || vid.getAttribute('src') !== e.video) { vid.src = e.video; vid.poster = e.poster; }
+    ep = e; open = false;
+    $('eptag').textContent = e.title; $('title').textContent = story.title; $('blurb').textContent = story.blurb || story.hook;
+    vid.pause(); vid.poster = e.poster; vid.src = e.video;
+    $('big').hidden = false; $('bar').hidden = true; $('seek').value = 0;
     $('q').textContent = e.question || '';
     $('opts').hidden = $('res').hidden = true; $('skip').hidden = $('hint').hidden = !e.choices;
     zones.forEach(z => z.hidden = true);
@@ -71,7 +71,7 @@
       else row.append(make('span', 'no px', '?'));
       mid.append(make('h3', '', e.title), make('span', '', e.note));
       row.append(mid, make('span', 'px', e.video ? e.length : 'Coming soon'));
-      if (e.video) row.onclick = () => { if (e !== ep) load(e); vid.currentTime = 0; vid.play(); $('tv').scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+      if (e.video) row.onclick = () => { if (e !== ep) go(e); vid.currentTime = 0; vid.play(); $('tv').scrollIntoView({ behavior: 'smooth', block: 'center' }); };
       li.append(row); return li;
     }));
   }
@@ -98,5 +98,48 @@
     setTimeout(() => $('share').textContent = 'Copy link', 2000);
   };
   icon($('mute'), 'on', 'Mute'); icon($('play'), 'play', 'Play');
-  load(story.episodes[0]);
+
+  // Pages: #home, #story-id, or #story-id-2 for a given episode.
+  const ready = s => (s.episodes || []).filter(e => e.video);
+  const link = (s, e) => '#' + s.id + (e && e !== ready(s)[0] ? '-' + e.id : '');
+  const go = e => { history.replaceState(null, '', link(story, e)); load(e); };
+  const card = s => {
+    const n = ready(s).length, li = make('li'), c = make(n ? 'a' : 'div', 'card' + (n ? '' : ' soon'));
+    const pic = make('span', 'pic'), i = make('img'), txt = n ? n + ' episodes' : 'Coming soon';
+    if (n) c.href = link(s);
+    i.src = s.poster; i.alt = '';
+    pic.append(i);
+    if (n !== 1) pic.append(make('span', 'flag px' + (n ? '' : ' soon'), txt)); // covers already say Episode 1
+    c.append(pic, make('h3', '', s.title), make('p', '', s.hook)); li.append(c); return li;
+  };
+  const order = l => [...l.filter(s => ready(s).length), ...l.filter(s => !ready(s).length)];
+  function route() {
+    const h = decodeURIComponent(location.hash.slice(1));
+    const s = data.stories.find(s => ready(s).length && (h === s.id || h.startsWith(s.id + '-')));
+    const top = document.querySelector('.top');
+    $('home').hidden = !!s; $('show').hidden = $('episodes').hidden = $('more').hidden = !s;
+    top.classList.toggle('home', !s);
+    vid.pause();
+    if (!s) {
+      story = null; $('castbox').hidden = true;
+      top.style.backgroundImage = top.style.backgroundColor = '';
+      document.title = 'Pick the Next Part';
+    } else {
+      story = s;
+      top.style.backgroundImage = s.room ? `url("${encodeURI(s.room)}")` : 'none';
+      top.style.backgroundColor = s.wall || '';
+      document.title = s.title + ' | Pick the Next Part';
+      $('castbox').hidden = !s.cast?.length;
+      $('cast').replaceChildren(...(s.cast || []).map(p => {
+        const li = make('li'), i = make('img'); i.src = p.image; i.alt = '';
+        li.append(i, make('h3', '', p.name), make('p', '', p.about)); return li;
+      }));
+      $('shelf2').replaceChildren(...order(data.stories.filter(o => o !== s)).map(card));
+      load(ready(s).find(e => link(s, e) === '#' + h) || ready(s)[0]);
+    }
+    scrollTo(0, 0);
+  }
+  $('shelf').replaceChildren(...order(data.stories).map(card));
+  addEventListener('hashchange', route);
+  route();
 })();
