@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pick the Next Part</title>
+<meta name="claude:search" content="A site for watching short vertical pixel-art drama episodes and choosing A or B at the cliffhanger. It opens on Room for Rent, Episode 1, in a night-time pixel bedroom, with an episode list and character portraits. Similar to an interactive story or choose-your-own-adventure series.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Tiny pixel dramas where you pick what happens next. Watch Room for Rent, Episode 1.">
+<meta property="og:title" content="Room for Rent: Milo found his own bedroom for rent">
+<meta property="og:description" content="Watch Episode 1, then pick A or B.">
+<meta property="og:image" content="https://pickthenextpart-tv.github.io/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap">
+<style>
+@font-face{font-family:Jersey;src:url(Jersey10-Regular.ttf);font-display:swap}
+:root{--night:#2b2760;--wall:#3a3580;--ink:#181226;--paper:#fff2dc;--red:#d64040;--blue:#3070d6;--sun:#ffcc33}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--night);color:var(--paper);color-scheme:dark;font:500 17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.px{font-family:Jersey,"Courier New",monospace;font-weight:400;line-height:1;margin:0;text-wrap:balance}
+img{display:block;max-width:100%;image-rendering:pixelated}
+p{margin:0}a{color:inherit}
+button,.btn{font:400 25px/1 Jersey,monospace;color:var(--ink);background:var(--paper);border:3px solid var(--ink);border-radius:10px;min-height:48px;padding:8px 18px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:10px}
+button:active,.btn:active{transform:translateY(2px)}
+:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
+[hidden]{display:none!important}
+.in{max-width:1120px;margin:auto;padding-inline:max(5vw,18px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:url(media/room.png) center top/auto 100% repeat-x var(--wall);image-rendering:pixelated;border-bottom:4px solid var(--ink)}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px}
+.logo{display:flex;align-items:center;gap:11px;font-size:29px;text-decoration:none}
+.logo img{width:44px;height:44px;border-radius:50%;border:3px solid var(--ink)}
+header .btn{font-size:22px;min-height:44px;padding:6px 14px}
+.show{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(20px,3.5vw,48px);align-items:start;padding-block:10px 44px}
+.pitch,.pick{background:var(--ink);border-radius:16px;padding:24px}
+.pitch h1{font-size:clamp(46px,5vw,64px);color:var(--paper)}
+.pitch p{margin-top:12px}
+.tag{display:inline-block;background:var(--red);color:#fff;font-size:23px;padding:5px 12px 6px;border-radius:7px;margin-bottom:14px}
+.tv{position:relative;height:min(76vh,720px);aspect-ratio:9/16;background:var(--ink);border:6px solid var(--ink);border-radius:24px;overflow:hidden}
+.tv video{width:100%;height:100%;display:block;object-fit:cover;cursor:pointer}
+.big{position:absolute;inset:auto 14px 14px;min-height:60px;background:var(--sun);font-size:31px}
+.big svg{width:28px;height:28px}
+.bar{position:absolute;inset:auto 0 0;display:flex;align-items:center;gap:8px;padding:8px 10px;background:rgb(24 18 38/.82)}
+.bar button{width:44px;min-height:44px;padding:0;background:none;border:0;color:var(--paper)}
+.bar svg{width:25px;height:25px}
+.bar input{flex:1;height:44px;margin:0;accent-color:var(--sun);cursor:pointer}
+.zone{position:absolute;top:56.6%;height:20.4%;background:none;border:0;padding:0;min-height:0;border-radius:12px}
+.zone[data-k=A]{left:4%;width:42%}.zone[data-k=B]{left:49.4%;width:42%}
+@media(max-width:899px){
+.show{grid-template-columns:minmax(0,1fr);gap:18px;padding-block:4px 30px}
+.tv{order:-1;height:auto;width:min(100%,calc(78svh*9/16));margin:auto}
+.top{background-size:auto 640px;background-repeat:repeat-x}
+}
+</style>
+<div class="top">
+<header class="in">
+<a class="logo px" href="./"><img src="icon.png" alt="">Pick the Next Part</a>
+<a class="btn" data-ig href="https://www.instagram.com/pickthenextpart/">Follow</a>
+</header>
+<main class="in show">
+<section class="pitch">
+<span class="tag px" id="eptag">Episode 1</span>
+<h1 id="title">Room for Rent</h1>
+<p>Milo just found his own bedroom for rent. He still lives in it. The ad was posted by his roommate, who is also his best friend.</p>
+</section>
+<div class="tv" id="tv">
+<video id="vid" playsinline preload="metadata" poster="media/room-for-rent-1.jpg" src="media/room-for-rent-1.mp4"></video>
+<button class="zone" data-k="A" hidden aria-label="Pick A"></button>
+<button class="zone" data-k="B" hidden aria-label="Pick B"></button>
+<button class="big" id="big"><svg viewBox="0 0 12 12" fill="#181226" shape-rendering="crispEdges"><path d="M2 0h2v1h2v1h2v1h2v1h1v1h1v2h-1v1h-1v1H8v1H6v1H4v1H2z"/></svg>Play episode</button>
+<div class="bar" id="bar" hidden>
+<button id="play" aria-label="Pause"></button>
+<input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position in episode">
+<button id="mute" aria-label="Mute"></button>
+<button id="full" aria-label="Full screen"><svg viewBox="0 0 12 12" fill="currentColor" shape-rendering="crispEdges"><path d="M1 1h4v2H3v2H1zM7 1h4v4H9V3H7zM1 7h2v2h2v2H1zM9 7h2v4H7V9h2z"/></svg></button>
+</div>
+</div>
+<style>
+.pick h2{font-size:38px}
+.pick>p,.res p{margin-top:8px}
+.opts{display:grid;gap:12px;margin-top:16px}
+.opt{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;text-align:left;justify-content:start;color:#fff;background:var(--blue);border-color:#fff;padding:12px 14px;font-size:27px}
+.opt[data-k=B]{background:var(--red)}
+.opt b{font-weight:400;font-size:46px;line-height:.8}
+.opt[aria-pressed=true]{border-color:var(--sun);box-shadow:0 0 0 3px var(--sun)}
+.res{margin-top:16px;display:grid;gap:12px}
+.res img{width:100%;border-radius:8px;border:3px solid var(--paper);aspect-ratio:2/1;object-fit:cover}
+.res .btn{background:var(--sun);width:100%}
+.link{background:none;border:0;color:var(--paper);text-decoration:underline;font:700 16px Nunito,sans-serif;justify-self:start;padding:0}
+#skip{margin-top:16px;width:100%}
+</style>
+<section class="pick" aria-live="polite">
+<h2 id="q">What should Milo do?</h2>
+<p id="hint">The choice opens at the cliffhanger.</p>
+<button id="skip">Skip to the choice</button>
+<div class="opts" id="opts" hidden></div>
+<div class="res" id="res" hidden>
+<img id="rimg" alt=""><p id="rtext"></p>
+<a class="btn" data-ig href="https://www.instagram.com/pickthenextpart/" id="vote">Vote on Instagram</a>
+<a class="btn" data-yt href="https://www.youtube.com/@PickTheNextPart-TV" id="voteyt">Vote on YouTube</a>
+<p id="rnote">Your pick is saved on this device. To count towards Episode 2, comment it on the Instagram or YouTube video.</p>
+<button class="link" id="again">Watch again</button>
+</div>
+</section>
+</main>
+</div>
+
+<style>
+.eps{background:var(--paper);color:var(--ink);padding-block:clamp(36px,5vw,60px)}
+.eps h2,.cast h2{font-size:clamp(38px,5vw,50px);margin-bottom:20px}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.ep{width:100%;display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:18px;align-items:center;justify-content:stretch;text-align:left;background:#fff;padding:10px 18px 10px 10px;border-radius:14px;font:500 17px/1.45 Nunito,sans-serif;color:var(--ink)}
+.ep img,.ep .no{width:76px;height:100px;border-radius:8px;object-fit:cover;object-position:50% 38%;image-rendering:auto}
+.ep .no{display:grid;place-items:center;background:var(--wall);color:var(--paper);font-size:56px}
+.ep h3{font-size:31px}.ep>span:last-child{font-size:24px}
+div.ep{border:3px dashed #a5977f;background:none}
+.ep[aria-current=true]{box-shadow:0 0 0 4px var(--sun)}
+@media(max-width:520px){.ep{grid-template-columns:64px minmax(0,1fr);gap:14px}.ep img,.ep .no{width:64px;height:84px}.ep>span:last-child{display:none}}
+</style>
+<section class="eps" id="episodes"><div class="in"><h2>Episodes</h2><ol class="list" id="list"></ol></div></section>
+
+<style>
+.cast{background:var(--wall);padding-block:clamp(36px,5vw,60px)}
+.cast ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,34px)}
+.cast li img{width:100%;border:4px solid var(--ink);border-radius:16px;margin-bottom:14px}
+.cast h3{font-size:34px}
+@media(max-width:620px){.cast ul{grid-template-columns:minmax(0,1fr)}.cast li{display:grid;grid-template-columns:104px minmax(0,1fr);column-gap:16px;align-content:center}.cast li img{grid-row:span 2;margin:0}.cast h3{align-self:end}}
+footer{background:var(--ink);padding-block:30px}
+footer nav{display:flex;gap:22px}footer nav a{padding:10px 0;font-weight:700}
+footer .in{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between}
+</style>
+<section class="cast"><div class="in"><h2>Who's who</h2><ul>
+<li><img src="media/milo.png" alt="Milo, sweating, in a yellow hoodie"><h3>Milo</h3><p>Lives here. Tomorrow, maybe not.</p></li>
+<li><img src="media/jonah.png" alt="Jonah, smirking, with orange hair"><h3>Jonah</h3><p>Roommate and best friend. Makes great pancakes, posts terrible ads.</p></li>
+<li><img src="media/stranger.png" alt="A woman in a red coat holding up a gold key"><h3>The woman in red</h3><p>One suitcase, and a key nobody gave Milo.</p></li>
+</ul></div></section>
+<footer><div class="in"><p>Stories and voices are made with AI tools.</p><nav aria-label="Follow us"><a data-ig href="https://www.instagram.com/pickthenextpart/">Instagram</a><a data-yt href="https://www.youtube.com/@PickTheNextPart-TV">YouTube</a></nav><button id="share">Copy link</button></div></footer>
+<script src="app.js"></script>
+</body>
+</html>

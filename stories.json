@@ -1,0 +1,28 @@
+{
+  "instagram": "https://www.instagram.com/pickthenextpart/",
+  "youtube": "https://www.youtube.com/@PickTheNextPart-TV",
+  "tiktok": "",
+  "stories": [
+    {
+      "id": "room-for-rent",
+      "title": "Room for Rent",
+      "episodes": [
+        {
+          "id": "1",
+          "title": "Episode 1",
+          "note": "Milo finds his own bedroom for rent.",
+          "length": "0:44",
+          "video": "media/room-for-rent-1.mp4",
+          "poster": "media/room-for-rent-1.jpg",
+          "choiceAt": 34.8,
+          "question": "What should Milo do?",
+          "choices": {
+            "A": { "text": "Hide in the closet and listen", "image": "media/choice-a.png", "then": "The closet door clicks shut. So does the front door. She is inside.", "next": "" },
+            "B": { "text": "Open the door as \"Jonah\"", "image": "media/choice-b.png", "then": "Orange wig on. Deep breath. Milo reaches for the handle.", "next": "" }
+          }
+        },
+        { "id": "2", "title": "Episode 2", "note": "The votes decide this one.", "video": "" }
+      ]
+    }
+  ]
+}
