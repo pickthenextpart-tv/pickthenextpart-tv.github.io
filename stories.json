@@ -3,6 +3,69 @@
   "youtube": "https://www.youtube.com/@PickTheNextPart-TV",
   "stories": [
     {
+      "id": "he-matched-with-me",
+      "title": "He Matched With Me",
+      "hook": "Her fiancé just matched with her fake profile. The wedding is Saturday.",
+      "blurb": "Ava made a fake dating profile to test her fiancé. He matched in four minutes. They get married on Saturday.",
+      "poster": "media/he-matched-with-me-1.jpg",
+      "room": "media/he-matched-with-me-room.png",
+      "wall": "#2a2258",
+      "cast": [
+        {
+          "name": "Ava",
+          "image": "media/match-ava.png",
+          "about": "The bride. Also \"Lily\", the blonde he just matched with."
+        },
+        {
+          "name": "Noah",
+          "image": "media/match-noah.png",
+          "about": "The groom. Matched in four minutes."
+        },
+        {
+          "name": "Zoe",
+          "image": "media/match-zoe.png",
+          "about": "Maid of honor. The test was her idea."
+        },
+        {
+          "name": "The woman in the window",
+          "image": "media/match-window.png",
+          "about": "She is wearing Ava's wedding dress."
+        }
+      ],
+      "episodes": [
+        {
+          "id": "1",
+          "title": "Episode 1",
+          "note": "Ava's fiancé matches with her fake profile.",
+          "length": "0:40",
+          "video": "media/he-matched-with-me-1.mp4",
+          "poster": "media/he-matched-with-me-1.jpg",
+          "choiceAt": 31.7,
+          "question": "What should Ava do?",
+          "choices": {
+            "A": {
+              "text": "Kick the door down",
+              "image": "media/he-matched-with-me-a.png",
+              "then": "One kick. The lock gives. Upstairs, the light goes out.",
+              "next": ""
+            },
+            "B": {
+              "text": "Expose them at the altar",
+              "image": "media/he-matched-with-me-b.png",
+              "then": "Ava starts the car. Saturday. In front of everyone.",
+              "next": ""
+            }
+          }
+        },
+        {
+          "id": "2",
+          "title": "Episode 2",
+          "note": "The votes decide this one.",
+          "video": ""
+        }
+      ]
+    },
+    {
       "id": "room-for-rent",
       "title": "Room for Rent",
       "hook": "Milo found his own bedroom for rent. He still lives in it.",
@@ -11,9 +74,21 @@
       "room": "media/room.png",
       "wall": "#3a3580",
       "cast": [
-        { "name": "Milo", "image": "media/milo.png", "about": "Lives here. Tomorrow, maybe not." },
-        { "name": "Jonah", "image": "media/jonah.png", "about": "Roommate and best friend. Makes great pancakes, posts terrible ads." },
-        { "name": "The woman in red", "image": "media/stranger.png", "about": "One suitcase, and a key nobody gave Milo." }
+        {
+          "name": "Milo",
+          "image": "media/milo.png",
+          "about": "Lives here. Tomorrow, maybe not."
+        },
+        {
+          "name": "Jonah",
+          "image": "media/jonah.png",
+          "about": "Roommate and best friend. Makes great pancakes, posts terrible ads."
+        },
+        {
+          "name": "The woman in red",
+          "image": "media/stranger.png",
+          "about": "One suitcase, and a key nobody gave Milo."
+        }
       ],
       "episodes": [
         {
@@ -26,15 +101,48 @@
           "choiceAt": 34.8,
           "question": "What should Milo do?",
           "choices": {
-            "A": { "text": "Hide in the closet and listen", "image": "media/choice-a.png", "then": "The closet door clicks shut. So does the front door. She is inside.", "next": "" },
-            "B": { "text": "Open the door as \"Jonah\"", "image": "media/choice-b.png", "then": "Orange wig on. Deep breath. Milo reaches for the handle.", "next": "" }
+            "A": {
+              "text": "Hide in the closet and listen",
+              "image": "media/choice-a.png",
+              "then": "The closet door clicks shut. So does the front door. She is inside.",
+              "next": ""
+            },
+            "B": {
+              "text": "Open the door as \"Jonah\"",
+              "image": "media/choice-b.png",
+              "then": "Orange wig on. Deep breath. Milo reaches for the handle.",
+              "next": ""
+            }
           }
         },
-        { "id": "2", "title": "Episode 2", "note": "The votes decide this one.", "video": "" }
+        {
+          "id": "2",
+          "title": "Episode 2",
+          "note": "The votes decide this one.",
+          "video": ""
+        }
       ]
     },
-    { "id": "table-nine", "title": "Table Nine", "hook": "There is a note on the back of her wedding name card.", "poster": "media/table-nine.jpg", "episodes": [] },
-    { "id": "wrong-delivery", "title": "Wrong Delivery", "hook": "Theo opened a parcel. Inside was a photo of him opening it.", "poster": "media/wrong-delivery.jpg", "episodes": [] },
-    { "id": "last-voicemail", "title": "The Last Voicemail", "hook": "Her boss forgot to hang up.", "poster": "media/last-voicemail.jpg", "episodes": [] }
+    {
+      "id": "table-nine",
+      "title": "Table Nine",
+      "hook": "There is a note on the back of her wedding name card.",
+      "poster": "media/table-nine.jpg",
+      "episodes": []
+    },
+    {
+      "id": "wrong-delivery",
+      "title": "Wrong Delivery",
+      "hook": "Theo opened a parcel. Inside was a photo of him opening it.",
+      "poster": "media/wrong-delivery.jpg",
+      "episodes": []
+    },
+    {
+      "id": "last-voicemail",
+      "title": "The Last Voicemail",
+      "hook": "Her boss forgot to hang up.",
+      "poster": "media/last-voicemail.jpg",
+      "episodes": []
+    }
   ]
 }
