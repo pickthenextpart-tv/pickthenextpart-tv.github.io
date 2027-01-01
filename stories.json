@@ -1,5 +1,5 @@
 {
-  "instagram": "https://www.instagram.com/pickthenextpart/",
+  "instagram": "https://www.instagram.com/pick_the_next_part/",
   "youtube": "https://www.youtube.com/@PickTheNextPart-TV",
   "stories": [
     {
@@ -111,15 +111,77 @@
               "text": "Open the door as \"Jonah\"",
               "image": "media/choice-b.png",
               "then": "Orange wig on. Deep breath. Milo reaches for the handle.",
-              "next": ""
+              "next": "2"
             }
           }
         },
         {
           "id": "2",
           "title": "Episode 2",
-          "note": "The votes decide this one.",
-          "video": ""
+          "note": "Milo opens the door as \"Jonah\".",
+          "length": "0:46",
+          "video": "media/room-for-rent-2.mp4",
+          "poster": "media/room-for-rent-2.jpg",
+          "choiceAt": 35.6,
+          "zone": [
+            57,
+            19
+          ],
+          "question": "What should Milo do?",
+          "choices": {
+            "A": {
+              "text": "Grab the box and jump out",
+              "image": "media/room-for-rent-2-a.png",
+              "then": "",
+              "next": "3"
+            },
+            "B": {
+              "text": "Lock her in the bedroom",
+              "image": "media/room-for-rent-2-b.png",
+              "then": "",
+              "next": "3b"
+            }
+          }
+        },
+        {
+          "id": "3",
+          "title": "Episode 3",
+          "note": "You voted A. Milo grabs the box and jumps. Now he finds out what is in it.",
+          "length": "0:48",
+          "video": "media/room-for-rent-3.mp4",
+          "poster": "media/room-for-rent-3.jpg",
+          "choiceAt": 39.7,
+          "bAfter": 0,
+          "zone": [
+            40.5,
+            19.5
+          ],
+          "question": "What should Milo do?",
+          "choices": {
+            "A": {
+              "text": "Surrender and take the blame",
+              "image": "media/room-for-rent-3-a.png",
+              "then": "",
+              "next": ""
+            },
+            "B": {
+              "text": "Escape and be his partner",
+              "image": "media/room-for-rent-3-b.png",
+              "then": "",
+              "next": ""
+            }
+          }
+        },
+        {
+          "id": "3b",
+          "title": "Extra ending: he locks her in",
+          "note": "The choice that lost the vote. A full ending of its own.",
+          "lockText": "Choice B lost the vote, so it is not on Instagram or YouTube. This is the full ending where Milo locks her in the bedroom, and finds out what Jonah really did.",
+          "length": "1:03",
+          "locked": "media/room-for-rent-3b.bin",
+          "poster": "media/room-for-rent-3b.jpg",
+          "price": "",
+          "buy": ""
         }
       ]
     },

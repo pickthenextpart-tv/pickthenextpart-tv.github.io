@@ -59,7 +59,7 @@ header .btn{font-size:22px;min-height:44px;padding:6px 14px}
 <div class="top home">
 <header class="in">
 <a class="logo px" href="#home"><img src="icon.png" alt="">Pick the Next Part</a>
-<a class="btn" data-ig href="https://www.instagram.com/pickthenextpart/">Follow</a>
+<a class="btn" data-ig href="https://www.instagram.com/pick_the_next_part/">Follow</a>
 </header>
 <style>
 #home{min-height:60vh}
@@ -116,16 +116,33 @@ a.card:hover .pic{border-color:var(--sun)}
 .link{background:none;border:0;color:var(--paper);text-decoration:underline;font:700 16px Nunito,sans-serif;justify-self:start;padding:0}
 #skip{margin-top:16px;width:100%}
 </style>
-<section class="pick" aria-live="polite">
+<style>
+.lockbox form{display:grid;gap:10px;margin-top:18px}
+.lockbox label{font-weight:700}
+.lockbox input{font:400 27px/1 Jersey,monospace;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);background:#fff;border:3px solid var(--sun);border-radius:10px;min-height:52px;padding:8px 14px;width:100%}
+.lockbox .btn{background:var(--sun);width:100%;margin-top:16px;font-size:29px}
+.lockbox form button{width:100%}
+#lmsg{min-height:1.5em}
+.tv.locked video{filter:blur(9px) brightness(.55)}
+.tv.locked::after{content:"";position:absolute;inset:0;margin:auto;width:96px;height:96px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' shape-rendering='crispEdges'%3E%3Cpath fill='%23181226' d='M3 0h6v5h2v7H1V5h2z'/%3E%3Cpath fill='%23fff2dc' d='M4 1h4v4H7V2H5v3H4z'/%3E%3Cpath fill='%23ffcc33' d='M2 6h8v5H2z'/%3E%3Cpath fill='%23181226' d='M5 7h2v3H5z'/%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none}
+</style>
+<section class="pick lockbox" id="lock" hidden>
+<h2 id="ltitle"></h2>
+<p id="ltext"></p>
+<a class="btn" id="buy" target="_blank" rel="noopener"></a>
+<p id="soon">Unlocking opens soon.</p>
+<form id="codeform"><label for="code">Already bought it? Enter your code</label><input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="MILO-XXXX-XXXX-XXXX"><button id="open">Open the ending</button><p id="lmsg" role="status"></p></form>
+</section>
+<section class="pick" id="pickbox" aria-live="polite">
 <h2 id="q"></h2>
 <p id="hint">The choice opens at the cliffhanger.</p>
 <button id="skip">Skip to the choice</button>
 <div class="opts" id="opts" hidden></div>
 <div class="res" id="res" hidden>
 <img id="rimg" alt=""><p id="rtext"></p>
-<a class="btn" data-ig href="https://www.instagram.com/pickthenextpart/" id="vote">Vote on Instagram</a>
+<a class="btn" data-ig href="https://www.instagram.com/pick_the_next_part/" id="vote">Vote on Instagram</a>
 <a class="btn" data-yt href="https://www.youtube.com/@PickTheNextPart-TV" id="voteyt">Vote on YouTube</a>
-<p id="rnote">Your pick is saved on this device. To count towards Episode 2, comment it on the Instagram or YouTube video.</p>
+<p id="rnote">Your pick is saved on this device. To make it count, comment it on the Instagram or YouTube video.</p>
 <button class="link" id="again">Watch again</button>
 </div>
 </section>
@@ -162,7 +179,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-
 .more h2{font-size:clamp(38px,5vw,50px);margin-bottom:20px}
 </style>
 <section class="more" id="more" hidden><div class="in"><h2>More stories</h2><ul class="shelf" id="shelf2"></ul></div></section>
-<footer><div class="in"><p>Stories and voices are made with AI tools.</p><nav aria-label="Follow us"><a data-ig href="https://www.instagram.com/pickthenextpart/">Instagram</a><a data-yt href="https://www.youtube.com/@PickTheNextPart-TV">YouTube</a></nav><button id="share">Copy link</button></div></footer>
-<script src="app.js?v=2"></script>
+<footer><div class="in"><p>Stories and voices are made with AI tools.</p><nav aria-label="Follow us"><a data-ig href="https://www.instagram.com/pick_the_next_part/">Instagram</a><a data-yt href="https://www.youtube.com/@PickTheNextPart-TV">YouTube</a></nav><button id="share">Copy link</button></div></footer>
+<script src="app.js?v=3"></script>
 </body>
 </html>

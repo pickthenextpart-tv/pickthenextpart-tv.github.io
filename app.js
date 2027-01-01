@@ -43,20 +43,51 @@
   };
   const pick = k => {
     store.set(key(ep), k);
-    const next = story.episodes.find(e => e.id === ep.choices[k].next && e.video);
-    if (next) { go(next); vid.play(); return; }
+    const next = story.episodes.find(e => e.id === ep.choices[k].next && (e.video || e.locked));
+    if (next) { go(next); if (next.locked) $('lock').scrollIntoView({ behavior: 'smooth', block: 'center' }); else vid.play(); return; }
     vid.pause(); showPick(k);
     if (matchMedia('(max-width:899px)').matches) $('res').scrollIntoView({ behavior: 'smooth', block: 'center' });
   };
 
+  // Paid extra endings: the file on the site is encrypted, and the code a buyer receives opens it here.
+  const codeKey = e => `code:${story.id}:${e.id}`, clean = c => c.toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const opened = {};
+  async function unlock(e, code) {
+    const res = await fetch(e.locked); if (!res.ok) throw new Error('net');
+    const b = new Uint8Array(await res.arrayBuffer());
+    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(clean(code)), 'PBKDF2', false, ['deriveKey']);
+    const k = await crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: b.slice(0, 16), iterations: 300000 }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+    const mp4 = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(16, 28) }, k, b.slice(28));
+    return URL.createObjectURL(new Blob([mp4], { type: 'video/mp4' }));
+  }
+  function lockPanel(e) {
+    const locked = !!e.locked && !opened[e.locked];
+    $('lock').hidden = !locked; $('pickbox').hidden = !!e.locked; $('tv').classList.toggle('locked', locked);
+    if (!locked) return;
+    $('ltitle').textContent = e.title; $('ltext').textContent = e.lockText || e.note;
+    $('buy').hidden = !e.buy; if (e.buy) $('buy').href = e.buy;
+    $('buy').textContent = 'Unlock' + (e.price ? ' for ' + e.price : ''); $('soon').hidden = !!e.buy;
+    $('lmsg').textContent = ''; $('code').value = store.get(codeKey(e)) || '';
+  }
+  $('codeform').onsubmit = async ev => {
+    ev.preventDefault();
+    const e = ep, btn = $('open'); if (!clean($('code').value)) { $('lmsg').textContent = 'Type the code from your receipt.'; return; }
+    btn.disabled = true; $('lmsg').textContent = 'Opening...';
+    try {
+      opened[e.locked] = await unlock(e, $('code').value); store.set(codeKey(e), $('code').value);
+      if (ep === e) { load(e); $('tv').scrollIntoView({ behavior: 'smooth', block: 'center' }); vid.play()?.catch?.(() => {}); }
+    } catch (err) { $('lmsg').textContent = err.name === 'OperationError' ? 'That code did not work. Check it against your receipt.' : 'Could not load the ending. Check your connection and try again.'; }
+    btn.disabled = false;
+  };
+
   function load(e) {
-    ep = e; open = false;
+    ep = e; open = false; const src = e.locked ? opened[e.locked] : e.video;
     $('eptag').textContent = e.title; $('title').textContent = story.title; $('blurb').textContent = story.blurb || story.hook;
-    vid.pause(); vid.poster = e.poster; vid.src = e.video;
-    $('big').hidden = false; $('bar').hidden = true; $('seek').value = 0;
+    vid.pause(); vid.poster = e.poster; if (src) vid.src = src; else { vid.removeAttribute('src'); vid.load(); }
+    $('big').hidden = !src; $('bar').hidden = true; $('seek').value = 0; lockPanel(e);
     $('q').textContent = e.question || '';
     $('opts').hidden = $('res').hidden = true; $('skip').hidden = $('hint').hidden = !e.choices;
-    zones.forEach(z => z.hidden = true);
+    zones.forEach(z => { z.hidden = true; z.style.top = e.zone ? e.zone[0] + '%' : ''; z.style.height = e.zone ? e.zone[1] + '%' : ''; });
     $('opts').replaceChildren(...Object.entries(e.choices || {}).map(([k, c]) => {
       const b = make('button', 'opt'); b.dataset.k = k; b.setAttribute('aria-pressed', 'false');
       b.append(make('b', '', k), make('span', '', c.text)); b.onclick = () => pick(k); return b;
@@ -66,17 +97,18 @@
   }
   function list() {
     $('list').replaceChildren(...story.episodes.map(e => {
-      const li = make('li'), row = make(e.video ? 'button' : 'div', 'ep'), mid = make('span');
-      if (e.video) { const i = make('img'); i.src = e.poster; i.alt = ''; row.append(i); row.setAttribute('aria-current', e === ep); }
+      const li = make('li'), row = make(e.video || e.locked ? 'button' : 'div', 'ep'), mid = make('span');
+      if (e.video || e.locked) { const i = make('img'); i.src = e.poster; i.alt = ''; row.append(i); row.setAttribute('aria-current', e === ep); }
       else row.append(make('span', 'no px', '?'));
       mid.append(make('h3', '', e.title), make('span', '', e.note));
-      row.append(mid, make('span', 'px', e.video ? e.length : 'Coming soon'));
-      if (e.video) row.onclick = () => { if (e !== ep) go(e); vid.currentTime = 0; vid.play(); $('tv').scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+      row.append(mid, make('span', 'px', e.locked && !opened[e.locked] ? 'Unlock' : e.video || e.locked ? e.length : 'Coming soon'));
+      if (e.locked && !opened[e.locked]) row.onclick = () => { go(e); $('lock').scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+      else if (e.video || e.locked) row.onclick = () => { if (e !== ep) go(e); vid.currentTime = 0; vid.play(); $('tv').scrollIntoView({ behavior: 'smooth', block: 'center' }); };
       li.append(row); return li;
     }));
   }
 
-  const toggle = () => vid.paused ? vid.play() : vid.pause();
+  const toggle = () => !vid.getAttribute('src') ? 0 : vid.paused ? vid.play() : vid.pause();
   $('big').onclick = $('play').onclick = vid.onclick = toggle;
   $('mute').onclick = () => { vid.muted = !vid.muted; };
   vid.onvolumechange = () => icon($('mute'), vid.muted ? 'off' : 'on', vid.muted ? 'Unmute' : 'Mute');
@@ -85,7 +117,7 @@
   vid.ontimeupdate = () => {
     if (vid.duration) $('seek').value = vid.currentTime / vid.duration * 1000;
     const at = ep.choices && vid.currentTime >= ep.choiceAt;
-    zones.forEach(z => z.hidden = !(at && vid.currentTime >= ep.choiceAt + (z.dataset.k === 'B' ? 1.9 : 0)));
+    zones.forEach(z => z.hidden = !(at && vid.currentTime >= ep.choiceAt + (z.dataset.k === 'B' ? ep.bAfter ?? 1.9 : 0)));
     if (at) { showChoice(); if (vid.paused) $('big').hidden = true; }
   };
   $('seek').oninput = e => { if (vid.duration) vid.currentTime = e.target.value / 1000 * vid.duration; };
@@ -100,11 +132,11 @@
   icon($('mute'), 'on', 'Mute'); icon($('play'), 'play', 'Play');
 
   // Pages: #home, #story-id, or #story-id-2 for a given episode.
-  const ready = s => (s.episodes || []).filter(e => e.video);
+  const ready = s => (s.episodes || []).filter(e => e.video || e.locked);
   const link = (s, e) => '#' + s.id + (e && e !== ready(s)[0] ? '-' + e.id : '');
   const go = e => { history.replaceState(null, '', link(story, e)); load(e); };
   const card = s => {
-    const n = ready(s).length, li = make('li'), c = make(n ? 'a' : 'div', 'card' + (n ? '' : ' soon'));
+    const n = ready(s).filter(e => e.video).length, li = make('li'), c = make(n ? 'a' : 'div', 'card' + (n ? '' : ' soon'));
     const pic = make('span', 'pic'), i = make('img'), txt = n ? n + ' episodes' : 'Coming soon';
     if (n) c.href = link(s);
     i.src = s.poster; i.alt = '';
