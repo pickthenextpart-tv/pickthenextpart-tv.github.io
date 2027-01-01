@@ -66,7 +66,7 @@
     if (!locked) return;
     $('ltitle').textContent = e.title; $('ltext').textContent = e.lockText || e.note;
     $('buy').hidden = !e.buy; if (e.buy) $('buy').href = e.buy;
-    $('buy').textContent = 'Unlock' + (e.price ? ' for ' + e.price : ''); $('soon').hidden = !!e.buy;
+    $('buy').textContent = 'Unlock' + (e.price ? ' for ' + e.price : ''); $('soon').hidden = !!e.buy; $('pay').hidden = !e.buy;
     $('lmsg').textContent = ''; $('code').value = store.get(codeKey(e)) || '';
   }
   $('codeform').onsubmit = async ev => {
@@ -79,6 +79,8 @@
     } catch (err) { $('lmsg').textContent = err.name === 'OperationError' ? 'That code did not work. Check it against your receipt.' : 'Could not load the ending. Check your connection and try again.'; }
     btn.disabled = false;
   };
+
+  $('hl').onclick = ev => { ev.preventDefault(); $('helpbox').scrollIntoView({ behavior: 'smooth' }); };
 
   function load(e) {
     ep = e; open = false; const src = e.locked ? opened[e.locked] : e.video;

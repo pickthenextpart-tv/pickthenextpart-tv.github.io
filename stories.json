@@ -180,8 +180,8 @@
           "length": "1:03",
           "locked": "media/room-for-rent-3b.bin",
           "poster": "media/room-for-rent-3b.jpg",
-          "price": "",
-          "buy": ""
+          "price": "US$5",
+          "buy": "https://buy.stripe.com/5kQdR328H2A88iN8b1cZa00"
         }
       ]
     },

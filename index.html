@@ -131,6 +131,7 @@ a.card:hover .pic{border-color:var(--sun)}
 <p id="ltext"></p>
 <a class="btn" id="buy" target="_blank" rel="noopener"></a>
 <p id="soon">Unlocking opens soon.</p>
+<p id="pay">One payment. Your code shows right after you pay, so save it. <a href="#help" id="hl">Help and refunds</a></p>
 <form id="codeform"><label for="code">Already bought it? Enter your code</label><input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="MILO-XXXX-XXXX-XXXX"><button id="open">Open the ending</button><p id="lmsg" role="status"></p></form>
 </section>
 <section class="pick" id="pickbox" aria-live="polite">
@@ -179,7 +180,17 @@ footer .in{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-
 .more h2{font-size:clamp(38px,5vw,50px);margin-bottom:20px}
 </style>
 <section class="more" id="more" hidden><div class="in"><h2>More stories</h2><ul class="shelf" id="shelf2"></ul></div></section>
+<style>
+.help{background:var(--ink);padding-block:36px 6px}
+.help h2{font-size:clamp(32px,4vw,42px);margin-bottom:12px}
+.help p{max-width:62ch;margin-bottom:12px}.help a,#pay a{color:var(--sun);text-decoration:underline}
+#pay{margin-top:14px}
+</style>
+<section class="help" id="helpbox"><div class="in"><h2>Help and refunds</h2>
+<p>Pick the Next Part makes short animated story videos. Episodes are free. Some stories also have an extra ending you can unlock with a one-time payment and watch here online.</p>
+<p>If your code doesn't work, email us within 14 days and we'll fix it or refund you. Once the ending has been opened, we don't refund for a change of mind.</p>
+<p>Email: <a href="mailto:pickthenextparttv@gmail.com">pickthenextparttv@gmail.com</a></p></div></section>
 <footer><div class="in"><p>Stories and voices are made with AI tools.</p><nav aria-label="Follow us"><a data-ig href="https://www.instagram.com/pick_the_next_part/">Instagram</a><a data-yt href="https://www.youtube.com/@PickTheNextPart-TV">YouTube</a></nav><button id="share">Copy link</button></div></footer>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
